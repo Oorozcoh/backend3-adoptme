@@ -4,10 +4,10 @@ API de adopción de mascotas (Node.js + Express + MongoDB/Mongoose), con documen
 
 ## Imagen en Docker Hub
 
-**https://hub.docker.com/r/TU_USUARIO_DOCKERHUB/adoptme**
+**https://hub.docker.com/r/oorozcoh/adoptme**
 
 ```bash
-docker pull TU_USUARIO_DOCKERHUB/adoptme:1.0.0
+docker pull oorozcoh/adoptme:1.0.0
 ```
 
 ## Contenido
@@ -48,7 +48,7 @@ docker network create adoptme-net
 docker run -d --name mongo --network adoptme-net mongo:latest
 docker run -d --name adoptme --network adoptme-net -p 8080:8080 \
   -e MONGO_URI=mongodb://mongo:27017/adoptme \
-  TU_USUARIO_DOCKERHUB/adoptme:1.0.0
+  oorozcoh/adoptme:1.0.0
 ```
 
 Limpiar: `docker rm -f adoptme mongo && docker network rm adoptme-net`.
@@ -56,10 +56,10 @@ Limpiar: `docker rm -f adoptme mongo && docker network rm adoptme-net`.
 ### Construir la imagen y subirla a Docker Hub
 
 ```bash
-docker build -t TU_USUARIO_DOCKERHUB/adoptme:1.0.0 -t TU_USUARIO_DOCKERHUB/adoptme:latest .
+docker build -t oorozcoh/adoptme:1.0.0 -t oorozcoh/adoptme:latest .
 docker login
-docker push TU_USUARIO_DOCKERHUB/adoptme:1.0.0
-docker push TU_USUARIO_DOCKERHUB/adoptme:latest
+docker push oorozcoh/adoptme:1.0.0
+docker push oorozcoh/adoptme:latest
 ```
 
 ### Qué hace el Dockerfile
