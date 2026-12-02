@@ -7,7 +7,7 @@ import CustomError from "../errors/CustomError.js";
 const register = async (req, res, next) => {
     try {
         const { first_name, last_name, email, password } = req.body;
-        req.logger.debug(`Body recibido : ${req.body}`);
+        req.logger.http(`${req.method} - ${req.url} - ${new Date().toLocaleTimeString()}`);
         if (!first_name || !last_name || !email || !password) return res.status(400).send({ status: "error", error: "Incomplete values" });
         const exists = await usersService.getUserByEmail(email);
         if (exists) return res.status(400).send({ status: "error", error: "User already exists" });

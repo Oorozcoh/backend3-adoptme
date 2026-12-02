@@ -8,6 +8,8 @@ import petsRouter from './routes/pets.router.js';
 import adoptionsRouter from './routes/adoption.router.js';
 import sessionsRouter from './routes/sessions.router.js';
 import { addLogger } from './utils/index.js';
+import swaggerUiExpress from 'swagger-ui-express';
+import { swaggerSpecs } from './config/swagger.js';
 
 const app = express();
 const PORT = environment.PORT;
@@ -16,6 +18,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(addLogger);
 
+app.use('/api/docs', swaggerUiExpress.serve, swaggerUiExpress.setup(swaggerSpecs));
 app.use('/api/users', usersRouter);
 app.use('/api/pets', petsRouter);
 app.use('/api/adoptions', adoptionsRouter);

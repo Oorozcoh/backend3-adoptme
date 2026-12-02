@@ -2,18 +2,26 @@ services:
   app:
     build: .
     ports:
-      - "3000:3000"
+      - "8080:8080"
     environment:
-      PORT: 3000
+      PORT: 8080
+      MODE: prod
       MONGO_URI: mongodb://mongo:27017/backend-3-105660
     depends_on:
-      - mongo
+      mongo:
+        condition: service_healthy
+    restart: on-failure
   mongo:
     image: mongo:latest
     ports:
       - "27018:27017"
     volumes:
       - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
   mongo-data:

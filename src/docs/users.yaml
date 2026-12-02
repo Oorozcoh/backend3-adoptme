@@ -1,0 +1,184 @@
+tags:
+  - name: Users
+    description: Gestión de usuarios
+
+paths:
+  /api/users:
+    get:
+      summary: Obtener todos los usuarios
+      tags:
+        - Users
+      responses:
+        "200":
+          description: Lista de usuarios registrados.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  payload:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/User"
+
+  /api/users/{uid}:
+    get:
+      summary: Obtener un usuario por su id
+      tags:
+        - Users
+      parameters:
+        - $ref: "#/components/parameters/uid"
+      responses:
+        "200":
+          description: Usuario encontrado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  payload:
+                    $ref: "#/components/schemas/User"
+        "404":
+          description: No existe un usuario con ese id.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserNotFound"
+    put:
+      summary: Actualizar un usuario
+      description: Actualiza los campos enviados en el body (solo se modifican los campos incluidos).
+      tags:
+        - Users
+      parameters:
+        - $ref: "#/components/parameters/uid"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserUpdate"
+      responses:
+        "200":
+          description: Usuario actualizado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: User updated
+        "404":
+          description: No existe un usuario con ese id.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserNotFound"
+    delete:
+      summary: Eliminar un usuario
+      tags:
+        - Users
+      parameters:
+        - $ref: "#/components/parameters/uid"
+      responses:
+        "200":
+          description: Solicitud de eliminación procesada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: User deleted
+
+components:
+  parameters:
+    uid:
+      name: uid
+      in: path
+      required: true
+      description: Id del usuario (ObjectId de MongoDB, 24 caracteres hexadecimales).
+      schema:
+        type: string
+        example: 64f1c2a9e4b0a1b2c3d4e5f6
+  schemas:
+    User:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: Id autogenerado por MongoDB.
+          example: 64f1c2a9e4b0a1b2c3d4e5f6
+        first_name:
+          type: string
+          example: Juan
+        last_name:
+          type: string
+          example: Perez
+        email:
+          type: string
+          description: Único en la colección.
+          example: juan.perez@example.com
+        age:
+          type: integer
+          description: Opcional.
+          example: 34
+        password:
+          type: string
+          description: Hash bcrypt de la contraseña (nunca se guarda en texto plano).
+          example: $2b$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012345
+        role:
+          type: string
+          description: Rol del usuario (por defecto user).
+          example: user
+        pets:
+          type: array
+          description: Mascotas adoptadas por el usuario.
+          items:
+            type: object
+            properties:
+              _id:
+                type: string
+                description: Id de la mascota.
+                example: 64f1c2a9e4b0a1b2c3d4e5f7
+    UserUpdate:
+      type: object
+      description: Campos a actualizar; todos son opcionales.
+      properties:
+        first_name:
+          type: string
+          example: Juan Carlos
+        last_name:
+          type: string
+          example: Perez
+        email:
+          type: string
+          example: juan.perez@example.com
+        age:
+          type: integer
+          example: 35
+        role:
+          type: string
+          example: admin
+    UserNotFound:
+      type: object
+      properties:
+        status:
+          type: string
+          example: error
+        error:
+          type: string
+          example: User not found

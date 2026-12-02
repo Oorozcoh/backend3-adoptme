@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/app.js --env prod",
     "dev": "node --watch src/app.js --env dev",
-    "test": "mocha test/supertest.test.js --env test",
+    "test": "mocha test/adoption.test.js --timeout 30000 --exit",
     "pm2": "pm2 start src/app.js -i max -f",
     "dev:prueba": "node --watch src/pruebas.js --env dev"
   },
